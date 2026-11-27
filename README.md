@@ -1,10 +1,11 @@
 <p align="center"><a href="https://chndr-prksh.github.io/ledgerline/"><img src="site/social.png" alt="Ledgerline: stock signals, on the record" width="820"></a></p>
 
-# Ledgerline
+# Ledgerline: free daily stock signals and screener for US stocks and India's NSE
 
-Daily, rule-based **buy / hold / exit / sell** signals for every liquid stock on the US exchanges and
-India's NSE, published as a static website and updated by GitHub Actions. No server, no API keys, no
-paid data.
+A free, open-method stock screener and trading-signal tracker: daily, rule-based **buy / hold / exit / sell**
+signals for every liquid stock on the US exchanges (NASDAQ, NYSE, AMEX) and India's NSE, with relative-strength
+ranks, trend checks, an honest backtest and a public signal log. It is published as a static website and updated
+by GitHub Actions. No server, no API keys, no paid data.
 
 **Live site: https://chndr-prksh.github.io/ledgerline/**
 
@@ -17,6 +18,18 @@ Built with Python (pandas, NumPy, PyArrow), vanilla JavaScript and Canvas, GitHu
 
 > For research and education. Not investment advice. The backtest on the site shows where these
 > rules have lost to the index as plainly as where they have won.
+
+## Contents
+
+- [What you get](#what-you-get)
+- [The signals](#the-signals)
+- [How the rules have done](#how-the-rules-have-done)
+- [Data sources](#data-sources)
+- [Ideas borrowed from other products](#ideas-borrowed-from-other-products)
+- [Run it yourself](#run-it-yourself)
+- [Project structure](#project-structure)
+- [Deploy](#deploy)
+- [Limits](#limits)
 
 ## What you get
 
@@ -72,7 +85,7 @@ tried) and skipping stocks whose daily range exceeds 6% of price. The site repor
 market, per setup and per year rather than hiding the bad ones.
 
 The answer to "does it work from here on" is the **live log**: every signal is appended to
-`ledger/<market>.csv` on the [`ledger` branch](../../tree/ledger) and committed the day it fires.
+`ledger/<market>.csv` on the [`ledger` branch](https://github.com/chndr-prksh/ledgerline/tree/ledger) and committed the day it fires.
 Git history shows when each line was written, so the record cannot be rewritten afterwards.
 
 ## Data sources
@@ -129,6 +142,18 @@ cp site/* public/ && python3 -m http.server --directory public 8000
 The first NSE run downloads five years of daily files into `.cache/` (about two minutes); later
 runs fetch one file. Add `--limit 300` for a quick run on the most liquid names.
 
+Options for `python -m tracker.run`:
+
+| Flag | Default | What it does |
+| --- | --- | --- |
+| `--market us` / `--market nse` | required | Market to compute; repeat the flag for both. |
+| `--out` | `public` | Folder the site's JSON is written to. |
+| `--ledger` | `ledger` | Folder holding the append-only signal log (`<market>.csv`). |
+| `--cache` | `.cache` | Download cache for price files. |
+| `--limit N` | none | Only the N largest / most liquid stocks, for quick smoke tests. |
+
+## Project structure
+
 ```
 tracker/
   config.py          every threshold, per market
@@ -152,6 +177,8 @@ legacy/              the original XGBoost scoring scripts (need private data; ke
 
 Each run recomputes both markets (about two minutes), pushes new lines to the `ledger` branch and
 deploys the site.
+
+A separate **CI** workflow runs the test suite (`pytest`) on every pull request and every push to `main`.
 
 ## Limits
 
