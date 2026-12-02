@@ -2938,3 +2938,4 @@ date,symbol,event,detail,price,stop,rs,logged_at
 2026-12-01,STVN,SELL,trend breakdown,14.52,,12,2026-12-02T11:58Z
 2026-12-01,TAP,SELL,trend breakdown,38.61,,31,2026-12-02T11:58Z
 2026-12-01,TH,SELL,trend breakdown,12.97,,69,2026-12-02T11:58Z
+2026-12-01,CP,BUY,pullback,94.98,90.19,70,2026-12-02T17:41Z
