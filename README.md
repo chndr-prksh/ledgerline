@@ -30,6 +30,7 @@ Built with Python (pandas, NumPy, PyArrow), vanilla JavaScript and Canvas, GitHu
 - [Project structure](#project-structure)
 - [Deploy](#deploy)
 - [Limits](#limits)
+- [License](#license)
 
 ## What you get
 
@@ -178,7 +179,9 @@ legacy/              the original XGBoost scoring scripts (need private data; ke
 Each run recomputes both markets (about two minutes), pushes new lines to the `ledger` branch and
 deploys the site.
 
-A separate **CI** workflow runs the test suite (`pytest`) on every pull request and every push to `main`.
+A separate **CI** workflow runs on every pull request and every push to `main`: the test suite (`pytest`),
+plus a smoke run of `tracker.run --limit 400` for both markets that checks the free data sources still
+answer from a GitHub runner.
 
 ## Limits
 
@@ -188,3 +191,8 @@ A separate **CI** workflow runs the test suite (`pytest`) on every pull request 
 - NSE industry labels exist only for the ~750 Nifty Total Market names; the rest show as Unclassified.
 - The original repo's XGBoost model is not part of this system. Its trained model and data were
   never in the repository, so it could not be reproduced.
+
+## License
+
+There is no LICENSE file in this repository yet, so the code is not currently released under an
+open-source license. The method, rules and data sources are documented here and on the site's Method page.
