@@ -3428,3 +3428,6 @@ date,symbol,event,detail,price,stop,rs,logged_at
 2026-12-14,UVSP,SELL,trend breakdown,34.98,,37,2026-12-15T10:58Z
 2026-12-14,WH,SELL,trend breakdown,76.23,,64,2026-12-15T10:58Z
 2026-12-14,WSBC,SELL,trend breakdown,31.7,,28,2026-12-15T10:58Z
+2026-12-01,IBHF,SELL,trend breakdown,22.42,,44,2026-12-16T06:45Z
+2026-12-10,ETHA,SELL,trend breakdown,33.1,,7,2026-12-16T06:45Z
+2026-12-11,IBIT,SELL,trend breakdown,26.28,,6,2026-12-16T06:45Z
