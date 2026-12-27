@@ -44,8 +44,13 @@ Built with Python (pandas, NumPy, PyArrow), vanilla JavaScript and Canvas, GitHu
 | **Method** | The exact rules and data sources for the market you are viewing. |
 
 Coverage on 2 Oct 2026: 5,726 US stocks tracked (3,018 rated) and 2,584 NSE stocks tracked (1,177
-rated). A stock is *rated* once it has a year of history and clears a price and liquidity floor;
-the rest are listed but carry no signal.
+rated). A stock is *rated* once it has a year of history (252 sessions) and clears a price and
+liquidity floor; the rest are listed but carry no signal.
+
+| Market | Minimum price | Minimum traded value per day (20-day median) |
+| --- | --- | --- |
+| US | $5 | $2 million |
+| NSE | ₹20 | ₹2 crore (₹20 million) |
 
 ## The signals
 
@@ -55,10 +60,12 @@ the rest are listed but carry no signal.
    the 200-day rising, price at least 25% off the 52-week low and within 25% of the high, RS ≥ 70.
 3. **Market gate.** The benchmark (S&P 500, Nifty 500) against its own 50- and 200-day averages
    gives uptrend / caution / downtrend. New buys pause in a downtrend.
-4. **BUY** when all eight checks pass, the stock's average daily range is under 6% of its price,
-   and it either closes above its prior 50-day high on
-   1.5× average volume (*breakout*) or tags its 20-day average and closes above the previous day's
-   high (*pullback*).
+4. **BUY** when all eight checks pass, the stock's average daily range (14-day ATR) is no more than
+   6% of its price, and one of two setups triggers:
+   - *Breakout*: closes above its prior 50-day high on at least 1.5× average volume, in the upper
+     half of the day's range, and no more than 25% above its 50-day average.
+   - *Pullback*: came within 2% of its 20-day average (or below it) in the last five sessions, then
+     closes back above that average and above the previous day's high.
 5. **EXIT** when price trades at the stop (entry − 2.5 × ATR) or closes below the 50-day average.
 6. **SELL** marks the day a stock drops into a downtrend; **AVOID** means it is still in one;
    **WATCH** is a leader within 5% of its breakout level; **HOLD** is an open system trade.
@@ -69,7 +76,8 @@ and stops fill intraday at the stop (or the open, if it gaps through). All numbe
 
 ### How the rules have done
 
-Backtest over about four years of history, after assumed costs, on stocks listed today:
+Backtest over about four years of history, on stocks listed today, after assumed round-trip costs
+of 0.1% per trade in the US and 0.3% on NSE:
 
 | | Trades | Winners | Avg trade | Index, same days | 20-position portfolio, per year | Index, per year |
 | --- | --- | --- | --- | --- | --- | --- |
